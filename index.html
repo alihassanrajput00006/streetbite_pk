@@ -1,15 +1,136 @@
 
+const foodSpots = [
+  {
+    name: "Baba Gol Gappay Multan",
+    category: "Chaat & Street Stall",
+    city: "Multan",
+    area: "Main Nusrat Road, Cantt",
+    dish: "Gol Gappay, Katori Chaat & Raj Kachori",
+    priceTier: "budget",
+    priceLabel: "Rs 150 – Rs 300",
+    theme: "theme-spice",
+    photo: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900"
+  },
+  {
+    name: "Rana Dahi Bhala & Fruit Chaat",
+    category: "Chaat Corner",
+    city: "Multan",
+    area: "Sadar Bazar Road, Cantt",
+    dish: "Dahi Bhallay & Fruit Chaat",
+    priceTier: "budget",
+    priceLabel: "Rs 150 – Rs 280",
+    theme: "theme-amber",
+    photo: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+  },
+  {
+    name: "Gulgasht Colony Food Points",
+    category: "Evening Food Strip",
+    city: "Multan",
+    area: "Nawabpur Road, Gulgasht",
+    dish: "Samosa & Fast Food",
+    priceTier: "mid",
+    priceLabel: "Rs 350 – Rs 750",
+    theme: "theme-gold",
+    photo: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900"
+  },
+  {
+    name: "Hussain Agahi Sohan Halwa Stalls",
+    category: "Traditional Mithai",
+    city: "Multan",
+    area: "Old Walled City / Chowk Bazaar",
+    dish: "Traditional Multani Sohan Halwa",
+    priceTier: "mid",
+    priceLabel: "Rs 400 – Rs 800",
+    theme: "theme-amber",
+    photo: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900"
+  },
+  {
+    name: "Riaz Halwa Puri Stall",
+    category: "Nashta Point",
+    city: "Lahore",
+    area: "Old Anarkali Bazaar",
+    dish: "Halwa Puri & Channay",
+    priceTier: "budget",
+    priceLabel: "Rs 200 – Rs 300",
+    theme: "theme-gold",
+    photo: "https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+  },
+  {
+    name: "Phajja Siri Paye",
+    category: "Heritage Desi",
+    city: "Lahore",
+    area: "Taxali Gate, Walled City",
+    dish: "Siri Paye & Naan",
+    priceTier: "mid",
+    priceLabel: "Rs 400 – Rs 800",
+    theme: "theme-grill",
+    photo: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=900"
+  },
+  {
+    name: "Gawalmandi Food Street",
+    category: "Iconic Food Street",
+    city: "Lahore",
+    area: "Gawalmandi",
+    dish: "Nihari & Tawa Chicken",
+    priceTier: "premium",
+    priceLabel: "Rs 800 – Rs 1,500",
+    theme: "theme-spice",
+    photo: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900"
+  },
+  {
+    name: "Melody / Aabpara Food Street",
+    category: "Night Food Market",
+    city: "Islamabad",
+    area: "Sector G-6",
+    dish: "Roll Parathas & Chai",
+    priceTier: "mid",
+    priceLabel: "Rs 300 – Rs 800",
+    theme: "theme-spice",
+    photo: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900"
+  },
+  {
+    name: "Punjab Samosa & Breakfast Point",
+    category: "Snack & Nashta",
+    city: "Islamabad",
+    area: "F-10 Markaz",
+    dish: "Samosa Chaat & Suji Halwa",
+    priceTier: "budget",
+    priceLabel: "Rs 150 – Rs 300",
+    theme: "theme-amber",
+    photo: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900"
+  },
+  {
+    name: "Burns Road Food Street Stalls",
+    category: "Historic Food Street",
+    city: "Karachi",
+    area: "Saddar / Pakistan Chowk",
+    dish: "Bun Kebab, Nihari & Haleem",
+    priceTier: "mid",
+    priceLabel: "Rs 300 – Rs 800",
+    theme: "theme-grill",
+    photo: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900"
+  },
+  {
+    name: "Boat Basin Food Strip",
+    category: "BBQ & Late-Night",
+    city: "Karachi",
+    area: "Clifton",
+    dish: "BBQ Platters & Paratha Rolls",
+    priceTier: "premium",
+    priceLabel: "Rs 800 – Rs 1,200",
+    theme: "theme-grill",
+    photo: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+  }
+];
 function renderSpots(spots) {
+
   if (spots.length === 0) {
     resultsContainer.innerHTML =
-      "<p>No stalls found. Try another filter.</p>";
+      "<p>No food spots found. Try another filter.</p>";
     return;
   }
 
-  resultsContainer.innerHTML = spots.map((spot, index) => {
-
-    const imageURL =
-      `https://loremflickr.com/800/500/${encodeURIComponent(spot.photo)}?lock=${index + 1}`;
+  resultsContainer.innerHTML = spots.map((spot) => {
 
     return `
       <article class="food-card">
@@ -17,19 +138,11 @@ function renderSpots(spots) {
         <div class="card-cover ${spot.theme}">
 
           <img
-            src="${imageURL}"
+            src="${spot.photo}"
             alt="${spot.name}"
             loading="lazy"
-            style="
-              position:absolute;
-              inset:0;
-              width:100%;
-              height:100%;
-              object-fit:cover;
-              z-index:0;
-            "
             onerror="this.style.display='none'"
-          />
+          >
 
           <span class="cover-kicker">
             ${spot.category}
@@ -56,5 +169,33 @@ function renderSpots(spots) {
 
       </article>
     `;
+
   }).join("");
+}
+.card-cover {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.85),
+    transparent
+  );
+  z-index: -1;
 }
