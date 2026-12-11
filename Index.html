@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>PK Foodies | Find Famous Local Food Stalls by Price & City</title>
+  <meta name="description" content="PK Foodies helps you discover famous local street food stalls, chaat corners, and budget eateries in Multan, Lahore, Islamabad, and Karachi filtered by your price range." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pkfoodies.github.io/streetbite-pk/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pkfoodies.github.io/streetbite-pk/" />
+  <meta property="og:title" content="PK Foodies | Local Street Food & Stall Finder" />
+  <meta property="og:description" content="Filter famous Pakistani street food stalls and local spots by budget and city." />
+
+  <!-- Structured Data (JSON-LD) for 95+ SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PK Foodies Local Street Food Finder",
+    "url": "https://pkfoodies.github.io/streetbite-pk/",
+    "description": "Find famous local food stalls and street eats across Pakistan by price range and location.",
+    "applicationCategory": "FoodAndDrinkApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Organization",
+      "name": "PK Foodies"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #b45309;
+      --primary-dark: #92400e;
+      --bg: #fffbeb;
+      --text: #1c1917;
+      --muted: #57534e;
+      --card: #ffffff;
+      --border: #e7e5e4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+    }
+
+    header, main, footer {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.4rem 0;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .filter-box {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    select, button {
+      width: 100%;
+      font-size: 1rem;
+      padding: 0.75rem;
+      min-height: 48px;
+      border-radius: 8px;
+      border: 1px solid #a8a29e;
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .food-card {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+    }
+
+    .food-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .seo-summary {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="#finder" class="brand">PK Foodies</a>
+      <div class="nav-links">
+        <a href="#finder">Find Food Stalls</a>
+        <a href="#popular-spots">Featured Spots</a>
+      </div>
+    </nav>
+    <h1>Find Famous Local Food Stalls Near You</h1>
+    <p>Select your price range and city to discover iconic street food stalls, breakfast points, and local food streets curated by PK Foodies.</p>
+  </header>
+
+  <main id="finder">
+    <section aria-labelledby="search-heading">
+      <h2 id="search-heading">Filter by Price Range & Location</h2>
+      <form id="food-form" class="filter-box">
+        <div class="form-row">
+          <div>
+            <label for="price-range">Price Range (Per Person in PKR):</label>
+            <select id="price-range" name="price-range">
+              <option value="all">All Budgets (Rs 100 – Rs 1,500+)</option>
+              <option value="budget">Under Rs 300 (Street Stalls & Chaat)</option>
+              <option value="mid">Rs 300 – Rs 800 (Casual & Desi Meals)</option>
+              <option value="premium">Rs 800+ (Full Karahi & Food Streets)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="location">Your City / Area:</label>
+            <select id="location" name="location">
+              <option value="All">All Cities</option>
+              <option value="Multan">Multan</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Karachi">Karachi</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit">Show Famous Local Stalls</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="results-heading" id="popular-spots">
+      <h2 id="results-heading">Famous Local Food Stalls & Spots</h2>
+      <div id="results-container" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Static SEO text block for search crawlers -->
+    <article class="seo-summary">
+      <h2>Popular Street Food Destinations in Pakistan</h2>
+      <p>Featured local spots on PK Foodies include Baba Gol Gappay and Rana Dahi Bhala in Multan Cantt, Gulgasht Colony Food Points, Phajja Siri Paye and Gawalmandi Food Street in Lahore, Burns Road and Boat Basin in Karachi, and Melody Food Street in Islamabad.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 PK Foodies — Local Street Food & Stall Directory.</p>
+  </footer>
+
+  <script>
+    const foodSpots = [
+      {
+        name: "Baba Gol Gappay Multan",
+        city: "Multan",
+        area: "Main Nusrat Road, Cantt",
+        dish: "Gol Gappay, Katori Chaat & Raj Kachori",
+        priceTier: "budget",
+        priceLabel: "Rs 150 – Rs 300"
+      },
+      {
+        name: "Rana Dahi Bhala & Fruit Chaat",
+        city: "Multan",
+        area: "Sadar Bazar Road, Cantt",
+        dish: "Dahi Bhallay with Methi Chutney & Fruit Chaat",
+        priceTier: "budget",
+        priceLabel: "Rs 150 – Rs 280"
+      },
+      {
+        name: "Gulgasht Colony Food Points",
+        city: "Multan",
+        area: "Nawabpur Road, Gulgasht",
+        dish: "Kagzi Samosa, Desi Platters & Fast Food",
+        priceTier: "mid",
+        priceLabel: "Rs 350 – Rs 750"
+      },
+      {
+        name: "Hussain Agahi Sohan Halwa Stalls",
+        city: "Multan",
+        area: "Old Walled City / Chowk Bazaar",
+        dish: "Traditional Multani Sohan Halwa & Street Snacks",
+        priceTier: "mid",
+        priceLabel: "Rs 400 – Rs 800"
+      },
+      {
+        name: "Riaz Halwa Puri Stall",
+        city: "Lahore",
+        area: "Old Anarkali Bazaar",
+        dish: "Crispy Halwa Puri & Channay Breakfast",
+        priceTier: "budget",
+        priceLabel: "Rs 200 – Rs 300"
+      },
+      {
+        name: "Phajja Siri Paye",
+        city: "Lahore",
+        area: "Taxali Gate, Walled City",
+        dish: "Traditional Siri Paye & Naan",
+        priceTier: "mid",
+        priceLabel: "Rs 400 – Rs 800"
+      },
+      {
+        name: "Gawalmandi Food Street",
+        city: "Lahore",
+        area: "Gawalmandi",
+        dish: "Nihari, Tawa Chicken & Peda Lassi",
+        priceTier: "premium",
+        priceLabel: "Rs 800 – Rs 1,500"
+      },
+      {
+        name: "Melody / Aabpara Food Street",
+        city: "Islamabad",
+        area: "Sector G-6",
+        dish: "Desi Street Eats, Roll Parathas & Chai",
+        priceTier: "mid",
+        priceLabel: "Rs 300 – Rs 800"
+      },
+      {
+        name: "Punjab Samosa & Breakfast Point",
+        city: "Islamabad",
+        area: "F-10 Markaz",
+        dish: "Samosa Chaat, Suji Halwa & Aloo Bhujia",
+        priceTier: "budget",
+        priceLabel: "Rs 150 – Rs 300"
+      },
+      {
+        name: "Burns Road Food Street Stalls",
+        city: "Karachi",
+        area: "Saddar / Pakistan Chowk",
+        dish: "Bun Kebab, Nihari, Haleem & Delhi Rabri",
+        priceTier: "mid",
+        priceLabel: "Rs 300 – Rs 800"
+      },
+      {
+        name: "Boat Basin Food Strip",
+        city: "Karachi",
+        area: "Clifton",
+        dish: "BBQ Platters, Paratha Rolls & Late-Night Chai",
+        priceTier: "premium",
+        priceLabel: "Rs 800 – Rs 1,200"
+      }
+    ];
+
+    const resultsContainer = document.getElementById("results-container");
+    const form = document.getElementById("food-form");
+
+    function renderSpots(spots) {
+      if (spots.length === 0) {
+        resultsContainer.innerHTML = `<p>No stalls matched that exact combination. Try selecting "All Budgets" or another city.</p>`;
+        return;
+      }
+
+      resultsContainer.innerHTML = spots
+        .map(
+          (spot) => `
+          <article class="food-card">
+            <span class="badge">${spot.city} • ${spot.priceLabel}</span>
+            <h3>${spot.name}</h3>
+            <p><strong>Location:</strong> ${spot.area}</p>
+            <p><strong>Famous For:</strong> ${spot.dish}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Render all spots initially so the page is rich and populated immediately on load
+    renderSpots(foodSpots);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const selectedTier = document.getElementById("price-range").value;
+      const selectedCity = document.getElementById("location").value;
+
+      const filtered = foodSpots.filter((spot) => {
+        const matchesTier = selectedTier === "all" || spot.priceTier === selectedTier;
+        const matchesCity = selectedCity === "All" || spot.city === selectedCity;
+        return matchesTier && matchesCity;
+      });
+
+      renderSpots(filtered);
+    });
+  </script>
+</body>
+</html>
