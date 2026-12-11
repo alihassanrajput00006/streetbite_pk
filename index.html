@@ -1,201 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreetBite PK</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+    }
+    #resultsContainer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card-cover {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 10px;
+    }
+    .card-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .card-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <h1>StreetBite PK</h1>
+  <div id="resultsContainer"></div>
 
-const foodSpots = [
-  {
-    name: "Baba Gol Gappay Multan",
-    category: "Chaat & Street Stall",
-    city: "Multan",
-    area: "Main Nusrat Road, Cantt",
-    dish: "Gol Gappay, Katori Chaat & Raj Kachori",
-    priceTier: "budget",
-    priceLabel: "Rs 150 – Rs 300",
-    theme: "theme-spice",
-    photo: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900"
-  },
-  {
-    name: "Rana Dahi Bhala & Fruit Chaat",
-    category: "Chaat Corner",
-    city: "Multan",
-    area: "Sadar Bazar Road, Cantt",
-    dish: "Dahi Bhallay & Fruit Chaat",
-    priceTier: "budget",
-    priceLabel: "Rs 150 – Rs 280",
-    theme: "theme-amber",
-    photo: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
-  },
-  {
-    name: "Gulgasht Colony Food Points",
-    category: "Evening Food Strip",
-    city: "Multan",
-    area: "Nawabpur Road, Gulgasht",
-    dish: "Samosa & Fast Food",
-    priceTier: "mid",
-    priceLabel: "Rs 350 – Rs 750",
-    theme: "theme-gold",
-    photo: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900"
-  },
-  {
-    name: "Hussain Agahi Sohan Halwa Stalls",
-    category: "Traditional Mithai",
-    city: "Multan",
-    area: "Old Walled City / Chowk Bazaar",
-    dish: "Traditional Multani Sohan Halwa",
-    priceTier: "mid",
-    priceLabel: "Rs 400 – Rs 800",
-    theme: "theme-amber",
-    photo: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900"
-  },
-  {
-    name: "Riaz Halwa Puri Stall",
-    category: "Nashta Point",
-    city: "Lahore",
-    area: "Old Anarkali Bazaar",
-    dish: "Halwa Puri & Channay",
-    priceTier: "budget",
-    priceLabel: "Rs 200 – Rs 300",
-    theme: "theme-gold",
-    photo: "https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
-  },
-  {
-    name: "Phajja Siri Paye",
-    category: "Heritage Desi",
-    city: "Lahore",
-    area: "Taxali Gate, Walled City",
-    dish: "Siri Paye & Naan",
-    priceTier: "mid",
-    priceLabel: "Rs 400 – Rs 800",
-    theme: "theme-grill",
-    photo: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=900"
-  },
-  {
-    name: "Gawalmandi Food Street",
-    category: "Iconic Food Street",
-    city: "Lahore",
-    area: "Gawalmandi",
-    dish: "Nihari & Tawa Chicken",
-    priceTier: "premium",
-    priceLabel: "Rs 800 – Rs 1,500",
-    theme: "theme-spice",
-    photo: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900"
-  },
-  {
-    name: "Melody / Aabpara Food Street",
-    category: "Night Food Market",
-    city: "Islamabad",
-    area: "Sector G-6",
-    dish: "Roll Parathas & Chai",
-    priceTier: "mid",
-    priceLabel: "Rs 300 – Rs 800",
-    theme: "theme-spice",
-    photo: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900"
-  },
-  {
-    name: "Punjab Samosa & Breakfast Point",
-    category: "Snack & Nashta",
-    city: "Islamabad",
-    area: "F-10 Markaz",
-    dish: "Samosa Chaat & Suji Halwa",
-    priceTier: "budget",
-    priceLabel: "Rs 150 – Rs 300",
-    theme: "theme-amber",
-    photo: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900"
-  },
-  {
-    name: "Burns Road Food Street Stalls",
-    category: "Historic Food Street",
-    city: "Karachi",
-    area: "Saddar / Pakistan Chowk",
-    dish: "Bun Kebab, Nihari & Haleem",
-    priceTier: "mid",
-    priceLabel: "Rs 300 – Rs 800",
-    theme: "theme-grill",
-    photo: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900"
-  },
-  {
-    name: "Boat Basin Food Strip",
-    category: "BBQ & Late-Night",
-    city: "Karachi",
-    area: "Clifton",
-    dish: "BBQ Platters & Paratha Rolls",
-    priceTier: "premium",
-    priceLabel: "Rs 800 – Rs 1,200",
-    theme: "theme-grill",
-    photo: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
-  }
-];
-function renderSpots(spots) {
+  <script>
+      <script>
+    const foodSpots = [
+      {
+        name: "Baba Gol Gappay Multan",
+        category: "Chaat & Street Stall",
+        city: "Multan",
+        area: "Main Nusrat Road, Cantt",
+        dish: "Gol Gappay, Katori Chaat & Raj Kachori",
+        priceTier: "budget",
+        priceLabel: "Rs 150 - Rs 300",
+        theme: "theme-spice",
+        photo: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900"
+      }
+      // Yahan baqi spots bhi comma laga kar rakhein
+    ];
 
-  if (spots.length === 0) {
-    resultsContainer.innerHTML =
-      "<p>No food spots found. Try another filter.</p>";
-    return;
-  }
+    const resultsContainer = document.getElementById("resultsContainer");
 
-  resultsContainer.innerHTML = spots.map((spot) => {
+    function renderSpots(spots) {
+      if (!spots || spots.length === 0) {
+        resultsContainer.innerHTML = "<p>No food spots found. Try another filter.</p>";
+        return;
+      }
 
-    return `
-      <article class="food-card">
-
-        <div class="card-cover ${spot.theme}">
-
-          <img
-            src="${spot.photo}"
-            alt="${spot.name}"
-            loading="lazy"
-            onerror="this.style.display='none'"
-          >
-
-          <span class="cover-kicker">
-            ${spot.category}
-          </span>
-
-          <h3 class="cover-title">
-            ${spot.name}
-          </h3>
-
-        </div>
-
-        <div class="food-body">
-
-          <div class="meta-row">
-            <span class="badge">${spot.city}</span>
-            <span class="price-tag">${spot.priceLabel}</span>
+      resultsContainer.innerHTML = spots.map((spot) => `
+        <div class="spot-card">
+          <div class="card-cover">
+            <img src="${spot.photo}" alt="${spot.name}" />
           </div>
-
-          <p><strong>Location:</strong> ${spot.area}</p>
-
-          <p><strong>Famous For:</strong> ${spot.dish}</p>
-
+          <p>${spot.category}</p>
+          <h3>${spot.name}</h3>
+          <p>${spot.city} — ${spot.priceLabel}</p>
+          <p>Location: ${spot.area}</p>
+          <p>Famous For: ${spot.dish}</p>
         </div>
+      `).join("");
+    }
 
-      </article>
-    `;
+    renderSpots(foodSpots);
+  </script>
+</body>
+</html>
 
-  }).join("");
-}
-.card-cover {
-  position: relative;
-  height: 200px;
-  overflow: hidden;
-  isolation: isolate;
-}
+    const foodSpots = [
+      // Yahan aapke baqi foodSpots objects rahenge
+    ];
 
-.card-cover img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
+    const resultsContainer = document.getElementById("resultsContainer");
 
-.card-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,.85),
-    transparent
-  );
-  z-index: -1;
-}
+    function renderSpots(spots) {
+      if (!spots || spots.length === 0) {
+        resultsContainer.innerHTML = "<p>No food spots found. Try another filter.</p>";
+        return;
+      }
+
+      resultsContainer.innerHTML = spots.map((spot) => `
+        <div class="spot-card">
+          <div class="card-cover">
+            <img src="${spot.photo}" alt="${spot.name}" />
+          </div>
+          <p>${spot.category}</p>
+          <h3>${spot.name}</h3>
+          <p>${spot.city} — ${spot.priceLabel}</p>
+          <p>Location: ${spot.area}</p>
+          <p>Famous For: ${spot.dish}</p>
+        </div>
+      `).join("");
+    }
+
+    renderSpots(foodSpots);
+  </script>
+</body>
+</html>
