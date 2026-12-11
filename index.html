@@ -58,7 +58,7 @@
     }
 
     header, main, footer {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 1.5rem;
     }
@@ -159,15 +159,33 @@
 
     .food-card {
       background: var(--card);
-      padding: 1.25rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #fef3c7;
+    }
+
+    .food-body {
+      padding: 1.15rem 1.25rem 1.25rem;
     }
 
     .food-card h3 {
       margin: 0 0 0.4rem;
       font-size: 1.15rem;
+    }
+
+    .food-card p {
+      margin: 0.3rem 0;
     }
 
     .badge {
@@ -251,6 +269,17 @@
   </footer>
 
   <script>
+    // Local fallback SVG data URI so cards never show a broken image icon
+    const fallbackImg =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+          <rect width="640" height="400" fill="#fef3c7"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#92400e" font-family="system-ui,sans-serif" font-size="24" font-weight="700">PK Foodies • Local Stall</text>
+        </svg>`
+      );
+
+    // Replace `image` paths with your own local files (e.g. "./images/gol-gappay.jpg") in your GitHub repo
     const foodSpots = [
       {
         name: "Baba Gol Gappay Multan",
@@ -258,7 +287,9 @@
         area: "Main Nusrat Road, Cantt",
         dish: "Gol Gappay, Katori Chaat & Raj Kachori",
         priceTier: "budget",
-        priceLabel: "Rs 150 – Rs 300"
+        priceLabel: "Rs 150 – Rs 300",
+        image: "./images/gol-gappay.jpg",
+        alt: "Crispy Gol Gappay and chaat served on a plate at Baba Gol Gappay Multan"
       },
       {
         name: "Rana Dahi Bhala & Fruit Chaat",
@@ -266,7 +297,9 @@
         area: "Sadar Bazar Road, Cantt",
         dish: "Dahi Bhallay with Methi Chutney & Fruit Chaat",
         priceTier: "budget",
-        priceLabel: "Rs 150 – Rs 280"
+        priceLabel: "Rs 150 – Rs 280",
+        image: "./images/dahi-bhalla.jpg",
+        alt: "Dahi Bhallay with yogurt and chutneys at Rana Dahi Bhala Multan"
       },
       {
         name: "Gulgasht Colony Food Points",
@@ -274,7 +307,9 @@
         area: "Nawabpur Road, Gulgasht",
         dish: "Kagzi Samosa, Desi Platters & Fast Food",
         priceTier: "mid",
-        priceLabel: "Rs 350 – Rs 750"
+        priceLabel: "Rs 350 – Rs 750",
+        image: "./images/samosa-chaat.jpg",
+        alt: "Crispy samosas and street snacks at Gulgasht Colony Food Points Multan"
       },
       {
         name: "Hussain Agahi Sohan Halwa Stalls",
@@ -282,7 +317,9 @@
         area: "Old Walled City / Chowk Bazaar",
         dish: "Traditional Multani Sohan Halwa & Street Snacks",
         priceTier: "mid",
-        priceLabel: "Rs 400 – Rs 800"
+        priceLabel: "Rs 400 – Rs 800",
+        image: "./images/sohan-halwa.jpg",
+        alt: "Traditional Multani Sohan Halwa topped with nuts in Multan"
       },
       {
         name: "Riaz Halwa Puri Stall",
@@ -290,7 +327,9 @@
         area: "Old Anarkali Bazaar",
         dish: "Crispy Halwa Puri & Channay Breakfast",
         priceTier: "budget",
-        priceLabel: "Rs 200 – Rs 300"
+        priceLabel: "Rs 200 – Rs 300",
+        image: "./images/halwa-puri.jpg",
+        alt: "Halwa Puri and spicy channay breakfast at Riaz Halwa Puri Lahore"
       },
       {
         name: "Phajja Siri Paye",
@@ -298,7 +337,9 @@
         area: "Taxali Gate, Walled City",
         dish: "Traditional Siri Paye & Naan",
         priceTier: "mid",
-        priceLabel: "Rs 400 – Rs 800"
+        priceLabel: "Rs 400 – Rs 800",
+        image: "./images/siri-paye.jpg",
+        alt: "Traditional Siri Paye curry with naan at Phajja Siri Paye Lahore"
       },
       {
         name: "Gawalmandi Food Street",
@@ -306,7 +347,9 @@
         area: "Gawalmandi",
         dish: "Nihari, Tawa Chicken & Peda Lassi",
         priceTier: "premium",
-        priceLabel: "Rs 800 – Rs 1,500"
+        priceLabel: "Rs 800 – Rs 1,500",
+        image: "./images/gawalmandi-food.jpg",
+        alt: "Desi dishes and street food in Gawalmandi Food Street Lahore"
       },
       {
         name: "Melody / Aabpara Food Street",
@@ -314,7 +357,9 @@
         area: "Sector G-6",
         dish: "Desi Street Eats, Roll Parathas & Chai",
         priceTier: "mid",
-        priceLabel: "Rs 300 – Rs 800"
+        priceLabel: "Rs 300 – Rs 800",
+        image: "./images/paratha-roll.jpg",
+        alt: "Paratha rolls and street food at Melody Food Street Islamabad"
       },
       {
         name: "Punjab Samosa & Breakfast Point",
@@ -322,7 +367,9 @@
         area: "F-10 Markaz",
         dish: "Samosa Chaat, Suji Halwa & Aloo Bhujia",
         priceTier: "budget",
-        priceLabel: "Rs 150 – Rs 300"
+        priceLabel: "Rs 150 – Rs 300",
+        image: "./images/breakfast-point.jpg",
+        alt: "Samosa chaat and halwa breakfast in F-10 Markaz Islamabad"
       },
       {
         name: "Burns Road Food Street Stalls",
@@ -330,7 +377,9 @@
         area: "Saddar / Pakistan Chowk",
         dish: "Bun Kebab, Nihari, Haleem & Delhi Rabri",
         priceTier: "mid",
-        priceLabel: "Rs 300 – Rs 800"
+        priceLabel: "Rs 300 – Rs 800",
+        image: "./images/bun-kebab.jpg",
+        alt: "Bun kebab and street food on Burns Road Karachi"
       },
       {
         name: "Boat Basin Food Strip",
@@ -338,7 +387,9 @@
         area: "Clifton",
         dish: "BBQ Platters, Paratha Rolls & Late-Night Chai",
         priceTier: "premium",
-        priceLabel: "Rs 800 – Rs 1,200"
+        priceLabel: "Rs 800 – Rs 1,200",
+        image: "./images/bbq-platter.jpg",
+        alt: "BBQ platter and grilled food at Boat Basin Karachi"
       }
     ];
 
@@ -355,17 +406,27 @@
         .map(
           (spot) => `
           <article class="food-card">
-            <span class="badge">${spot.city} • ${spot.priceLabel}</span>
-            <h3>${spot.name}</h3>
-            <p><strong>Location:</strong> ${spot.area}</p>
-            <p><strong>Famous For:</strong> ${spot.dish}</p>
+            <img
+              class="food-img"
+              src="${spot.image}"
+              alt="${spot.alt}"
+              width="640"
+              height="400"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+            />
+            <div class="food-body">
+              <span class="badge">${spot.city} • ${spot.priceLabel}</span>
+              <h3>${spot.name}</h3>
+              <p><strong>Location:</strong> ${spot.area}</p>
+              <p><strong>Famous For:</strong> ${spot.dish}</p>
+            </div>
           </article>
         `
         )
         .join("");
     }
 
-    // Render all spots initially so the page is rich and populated immediately on load
     renderSpots(foodSpots);
 
     form.addEventListener("submit", (e) => {
