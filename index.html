@@ -165,6 +165,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
     }
 
     .food-img {
@@ -172,7 +173,7 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       display: block;
-      background: #fef3c7;
+      border-bottom: 1px solid var(--border);
     }
 
     .food-body {
@@ -269,17 +270,100 @@
   </footer>
 
   <script>
-    // Local fallback SVG data URI so cards never show a broken image icon
-    const fallbackImg =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
-          <rect width="640" height="400" fill="#fef3c7"/>
-          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#92400e" font-family="system-ui,sans-serif" font-size="24" font-weight="700">PK Foodies • Local Stall</text>
-        </svg>`
-      );
+    // Self-contained SVG artwork generator for zero external dependencies & instant load
+    function makeFoodArt(bg1, bg2, title, subtitle, shapeMarkup) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="400" fill="url(#g)"/>
+          <circle cx="540" cy="70" r="95" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="90" cy="340" r="110" fill="rgba(255,255,255,0.06)"/>
+          ${shapeMarkup}
+          <rect x="28" y="286" width="584" height="86" rx="14" fill="rgba(28,25,23,0.72)"/>
+          <text x="48" y="324" fill="#ffffff" font-family="system-ui,sans-serif" font-size="23" font-weight="800">${title}</text>
+          <text x="48" y="352" fill="#fde68a" font-family="system-ui,sans-serif" font-size="16" font-weight="600">${subtitle}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
+    }
 
-    // Replace `image` paths with your own local files (e.g. "./images/gol-gappay.jpg") in your GitHub repo
+    const art = {
+      chaat: makeFoodArt(
+        "#d97706", "#92400e",
+        "GOL GAPPAY & CHAAT", "Crispy Puris • Tangy Imli Water",
+        `<ellipse cx="320" cy="175" rx="145" ry="42" fill="#f59e0b" stroke="#fff" stroke-width="4"/>
+         <circle cx="275" cy="152" r="26" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+         <circle cx="325" cy="144" r="28" fill="#fcd34d" stroke="#b45309" stroke-width="3"/>
+         <circle cx="372" cy="154" r="25" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+         <circle cx="305" cy="168" r="24" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+         <circle cx="350" cy="168" r="24" fill="#fcd34d" stroke="#92400e" stroke-width="3"/>`
+      ),
+      dahiBhalla: makeFoodArt(
+        "#ea580c", "#7c2d12",
+        "DAHI BHALLA & FRUIT CHAAT", "Whipped Yogurt • Sweet Tamarind",
+        `<path d="M195 160 Q320 245 445 160 Z" fill="#ffffff"/>
+         <ellipse cx="320" cy="160" rx="125" ry="26" fill="#fef3c7"/>
+         <circle cx="290" cy="156" r="18" fill="#f59e0b"/>
+         <circle cx="345" cy="158" r="18" fill="#f59e0b"/>
+         <path d="M250 155 Q320 175 390 155" stroke="#991b1b" stroke-width="5" fill="none" stroke-linecap="round"/>`
+      ),
+      samosa: makeFoodArt(
+        "#b45309", "#451a03",
+        "KAGZI SAMOSA & PLATTERS", "Golden Crispy Pastry • Mint Chutney",
+        `<polygon points="265,115 205,215 325,215" fill="#f59e0b" stroke="#fef3c7" stroke-width="4" stroke-linejoin="round"/>
+         <polygon points="375,115 315,215 435,215" fill="#fbbf24" stroke="#fef3c7" stroke-width="4" stroke-linejoin="round"/>
+         <circle cx="320" cy="222" r="22" fill="#16a34a" stroke="#ffffff" stroke-width="3"/>`
+      ),
+      halwa: makeFoodArt(
+        "#9a3412", "#431407",
+        "MULTANI SOHAN HALWA", "Caramelized Wheat • Almonds & Pistachios",
+        `<rect x="220" y="115" width="200" height="110" rx="22" fill="#78350f" stroke="#fcd34d" stroke-width="4"/>
+         <circle cx="265" cy="155" r="10" fill="#fef3c7"/>
+         <circle cx="320" cy="148" r="11" fill="#84cc16"/>
+         <circle cx="375" cy="160" r="10" fill="#fef3c7"/>
+         <circle cx="295" cy="188" r="10" fill="#84cc16"/>
+         <circle cx="350" cy="190" r="10" fill="#fef3c7"/>`
+      ),
+      halwaPuri: makeFoodArt(
+        "#ca8a04", "#713f12",
+        "HALWA PURI NASHTA", "Puffed Puris • Spicy Channay & Suji Halwa",
+        `<ellipse cx="275" cy="165" rx="68" ry="44" fill="#fde047" stroke="#ca8a04" stroke-width="4"/>
+         <ellipse cx="365" cy="175" rx="64" ry="40" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
+         <circle cx="320" cy="130" r="28" fill="#ea580c" stroke="#fff" stroke-width="3"/>`
+      ),
+      karahi: makeFoodArt(
+        "#b91c1c", "#450a0a",
+        "DESI KARAHI & SIRI PAYE", "Slow-Cooked Gravy • Hot Tandoori Naan",
+        `<path d="M200 155 Q320 250 440 155 Z" fill="#1c1917" stroke="#a8a29e" stroke-width="4"/>
+         <ellipse cx="320" cy="155" rx="115" ry="24" fill="#dc2626"/>
+         <circle cx="295" cy="152" r="9" fill="#fde047"/>
+         <circle cx="340" cy="156" r="10" fill="#fde047"/>
+         <path d="M285 120 Q295 100 285 85 M325 115 Q335 95 325 80" stroke="#fef3c7" stroke-width="4" fill="none" stroke-linecap="round"/>`
+      ),
+      roll: makeFoodArt(
+        "#c2410c", "#7c2d12",
+        "PARATHA ROLLS & BUN KEBAB", "Flaky Paratha • Chargrilled Filling",
+        `<rect x="215" y="135" width="210" height="62" rx="31" transform="rotate(-12 320 166)" fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+         <circle cx="230" cy="182" r="24" fill="#991b1b"/>
+         <circle cx="230" cy="182" r="12" fill="#16a34a"/>`
+      ),
+      bbq: makeFoodArt(
+        "#991b1b", "#1c1917",
+        "CHARCOAL BBQ PLATTERS", "Seekh Kabab • Malai Boti & Naan",
+        `<line x1="205" y1="145" x2="435" y2="145" stroke="#d6d3d1" stroke-width="5" stroke-linecap="round"/>
+         <line x1="205" y1="185" x2="435" y2="185" stroke="#d6d3d1" stroke-width="5" stroke-linecap="round"/>
+         <rect x="245" y="133" width="38" height="24" rx="8" fill="#b45309"/>
+         <rect x="300" y="133" width="38" height="24" rx="8" fill="#9a3412"/>
+         <rect x="355" y="133" width="38" height="24" rx="8" fill="#b45309"/>
+         <rect x="255" y="173" width="130" height="24" rx="12" fill="#7c2d12"/>`
+      )
+    };
+
     const foodSpots = [
       {
         name: "Baba Gol Gappay Multan",
@@ -288,8 +372,8 @@
         dish: "Gol Gappay, Katori Chaat & Raj Kachori",
         priceTier: "budget",
         priceLabel: "Rs 150 – Rs 300",
-        image: "./images/gol-gappay.jpg",
-        alt: "Crispy Gol Gappay and chaat served on a plate at Baba Gol Gappay Multan"
+        image: art.chaat,
+        alt: "Illustrated Gol Gappay and chaat platter for Baba Gol Gappay Multan"
       },
       {
         name: "Rana Dahi Bhala & Fruit Chaat",
@@ -298,8 +382,8 @@
         dish: "Dahi Bhallay with Methi Chutney & Fruit Chaat",
         priceTier: "budget",
         priceLabel: "Rs 150 – Rs 280",
-        image: "./images/dahi-bhalla.jpg",
-        alt: "Dahi Bhallay with yogurt and chutneys at Rana Dahi Bhala Multan"
+        image: art.dahiBhalla,
+        alt: "Illustrated Dahi Bhalla bowl with tamarind chutney for Rana Dahi Bhala Multan"
       },
       {
         name: "Gulgasht Colony Food Points",
@@ -308,8 +392,8 @@
         dish: "Kagzi Samosa, Desi Platters & Fast Food",
         priceTier: "mid",
         priceLabel: "Rs 350 – Rs 750",
-        image: "./images/samosa-chaat.jpg",
-        alt: "Crispy samosas and street snacks at Gulgasht Colony Food Points Multan"
+        image: art.samosa,
+        alt: "Illustrated crispy samosas and mint chutney for Gulgasht Colony Food Points"
       },
       {
         name: "Hussain Agahi Sohan Halwa Stalls",
@@ -318,8 +402,8 @@
         dish: "Traditional Multani Sohan Halwa & Street Snacks",
         priceTier: "mid",
         priceLabel: "Rs 400 – Rs 800",
-        image: "./images/sohan-halwa.jpg",
-        alt: "Traditional Multani Sohan Halwa topped with nuts in Multan"
+        image: art.halwa,
+        alt: "Illustrated Multani Sohan Halwa topped with nuts for Hussain Agahi Stalls"
       },
       {
         name: "Riaz Halwa Puri Stall",
@@ -328,8 +412,8 @@
         dish: "Crispy Halwa Puri & Channay Breakfast",
         priceTier: "budget",
         priceLabel: "Rs 200 – Rs 300",
-        image: "./images/halwa-puri.jpg",
-        alt: "Halwa Puri and spicy channay breakfast at Riaz Halwa Puri Lahore"
+        image: art.halwaPuri,
+        alt: "Illustrated Halwa Puri breakfast platter for Riaz Halwa Puri Lahore"
       },
       {
         name: "Phajja Siri Paye",
@@ -338,8 +422,8 @@
         dish: "Traditional Siri Paye & Naan",
         priceTier: "mid",
         priceLabel: "Rs 400 – Rs 800",
-        image: "./images/siri-paye.jpg",
-        alt: "Traditional Siri Paye curry with naan at Phajja Siri Paye Lahore"
+        image: art.karahi,
+        alt: "Illustrated traditional desi curry pot for Phajja Siri Paye Lahore"
       },
       {
         name: "Gawalmandi Food Street",
@@ -348,8 +432,8 @@
         dish: "Nihari, Tawa Chicken & Peda Lassi",
         priceTier: "premium",
         priceLabel: "Rs 800 – Rs 1,500",
-        image: "./images/gawalmandi-food.jpg",
-        alt: "Desi dishes and street food in Gawalmandi Food Street Lahore"
+        image: art.karahi,
+        alt: "Illustrated hot desi karahi dish for Gawalmandi Food Street Lahore"
       },
       {
         name: "Melody / Aabpara Food Street",
@@ -358,8 +442,8 @@
         dish: "Desi Street Eats, Roll Parathas & Chai",
         priceTier: "mid",
         priceLabel: "Rs 300 – Rs 800",
-        image: "./images/paratha-roll.jpg",
-        alt: "Paratha rolls and street food at Melody Food Street Islamabad"
+        image: art.roll,
+        alt: "Illustrated paratha roll for Melody Food Street Islamabad"
       },
       {
         name: "Punjab Samosa & Breakfast Point",
@@ -368,8 +452,8 @@
         dish: "Samosa Chaat, Suji Halwa & Aloo Bhujia",
         priceTier: "budget",
         priceLabel: "Rs 150 – Rs 300",
-        image: "./images/breakfast-point.jpg",
-        alt: "Samosa chaat and halwa breakfast in F-10 Markaz Islamabad"
+        image: art.samosa,
+        alt: "Illustrated samosa chaat for Punjab Samosa and Breakfast Point Islamabad"
       },
       {
         name: "Burns Road Food Street Stalls",
@@ -378,8 +462,8 @@
         dish: "Bun Kebab, Nihari, Haleem & Delhi Rabri",
         priceTier: "mid",
         priceLabel: "Rs 300 – Rs 800",
-        image: "./images/bun-kebab.jpg",
-        alt: "Bun kebab and street food on Burns Road Karachi"
+        image: art.roll,
+        alt: "Illustrated street food roll and bun kebab for Burns Road Karachi"
       },
       {
         name: "Boat Basin Food Strip",
@@ -388,8 +472,8 @@
         dish: "BBQ Platters, Paratha Rolls & Late-Night Chai",
         priceTier: "premium",
         priceLabel: "Rs 800 – Rs 1,200",
-        image: "./images/bbq-platter.jpg",
-        alt: "BBQ platter and grilled food at Boat Basin Karachi"
+        image: art.bbq,
+        alt: "Illustrated charcoal BBQ skewers for Boat Basin Food Strip Karachi"
       }
     ];
 
@@ -413,7 +497,6 @@
               width="640"
               height="400"
               loading="lazy"
-              onerror="this.onerror=null;this.src='${fallbackImg}';"
             />
             <div class="food-body">
               <span class="badge">${spot.city} • ${spot.priceLabel}</span>
