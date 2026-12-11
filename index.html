@@ -3,117 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StreetBite PK</title>
+
+  <title>PK Foodies Multan | 12 Famous Street Food Stalls by Price</title>
+  <meta name="description" content="Discover 12 famous street food stalls in Multan: gol gappay, dahi bhalla, sohan halwa, nihari, karahi and BBQ, filtered by your budget." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#9a3412" />
+  <!-- Replace YOUR-REPO-NAME with your real GitHub repository name -->
+  <link rel="canonical" href="https://alihassanrajput00006.github.io/YOUR-REPO-NAME/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alihassanrajput00006.github.io/YOUR-REPO-NAME/" />
+  <meta property="og:title" content="PK Foodies Multan | Street Food Stall Finder" />
+  <meta property="og:description" content="12 famous Multan street food stalls filtered by budget." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PK Foodies Multan Street Food Finder",
+    "url": "https://alihassanrajput00006.github.io/YOUR-REPO-NAME/",
+    "description": "Find 12 famous street food stalls in Multan by price range.",
+    "applicationCategory": "FoodAndDrinkApplication",
+    "operatingSystem": "All",
+    "author": { "@type": "Organization", "name": "PK Foodies" }
+  }
+  </script>
+
   <style>
+    :root {
+      --primary: #9a3412; --primary-dark: #7c2d12; --bg: #fafaf9;
+      --text: #1c1917; --muted: #57534e; --card: #fff; --border: #e7e5e4;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px; line-height: 1.6; color: var(--text); background: var(--bg); margin: 0;
     }
-    #resultsContainer {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card-cover {
-      position: relative;
-      height: 200px;
-      overflow: hidden;
-      isolation: isolate;
-      border-radius: 10px;
-    }
-    .card-cover img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
-    }
-    .card-cover::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
-      z-index: -1;
-    }
+    header, main, footer { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: .75rem; }
+    .brand { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.25rem; }
+    .nav-links a { color: var(--text); font-weight: 600; text-decoration: none; padding: .4rem 0; }
+    a:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: .25rem 0 .75rem; }
+    @media (max-width: 600px) { h1 { font-size: 1.6rem; } }
+
+    .filter-box { background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); display: grid; gap: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: .35rem; }
+    select { width: 100%; font-size: 1rem; padding: .75rem; min-height: 48px; border-radius: 8px; border: 1px solid #d6d3d1; background: #fff; font-family: inherit; }
+
+    .result-count { color: var(--muted); margin: .5rem 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .food-card { background: var(--card); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+
+    /* Picture area: drawn illustration is always visible; optional real photo goes on top */
+    .card-cover { position: relative; height: 220px; overflow: hidden; color: #fff; padding: 1rem 1.25rem; isolation: isolate; }
+    .cover-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 82%; z-index: -2; }
+    .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    .card-cover.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(28,25,23,.75), rgba(28,25,23,0) 65%); }
+    .cover-kicker, .cover-title { position: relative; z-index: 1; }
+    .cover-kicker { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; color: #fde68a; }
+    .cover-title { font-size: 1.2rem; font-weight: 800; line-height: 1.25; margin: .15rem 0 0; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+    .theme-spice { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+    .theme-amber { background: linear-gradient(135deg, #78350f, #b45309); }
+    .theme-grill { background: linear-gradient(135deg, #1c1917, #7f1d1d); }
+    .theme-gold  { background: linear-gradient(135deg, #713f12, #a16207); }
+
+    .food-body { padding: 1.1rem 1.25rem 1.3rem; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; flex-wrap: wrap; }
+    .badge { background: #ffedd5; color: #9a3412; font-size: .8rem; font-weight: 700; padding: .25rem .65rem; border-radius: 6px; }
+    .price-tag { font-size: .85rem; font-weight: 700; }
+    .food-card p { margin: .3rem 0; font-size: .95rem; color: #44403c; }
+    .empty { grid-column: 1 / -1; padding: 1rem; background: var(--card); border: 1px dashed var(--border); border-radius: 10px; }
+    .note { font-size: .85rem; color: var(--muted); }
+    .seo-summary { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; }
   </style>
 </head>
 <body>
-  <h1>StreetBite PK</h1>
-  <div id="resultsContainer"></div>
+  <header>
+    <nav aria-label="Primary navigation">
+      <a href="#finder" class="brand">PK Foodies</a>
+      <div class="nav-links">
+        <a href="#finder">Filter</a>
+        <a href="#popular-spots">Multan Stalls</a>
+      </div>
+    </nav>
+    <h1>12 Famous Street Food Stalls in Multan</h1>
+    <p>Pick your budget to see the best chaat corners, halwa points and desi food spots in Multan.</p>
+  </header>
+
+  <main id="finder">
+    <section aria-labelledby="search-heading">
+      <h2 id="search-heading">Filter by price range</h2>
+      <div class="filter-box">
+        <div>
+          <label for="price-range">Price range (per person, PKR)</label>
+          <select id="price-range">
+            <option value="all">All budgets (Rs 100 – Rs 1,400)</option>
+            <option value="budget">Under Rs 300 (street stalls & chaat)</option>
+            <option value="mid">Rs 300 – Rs 800 (casual & desi meals)</option>
+            <option value="premium">Rs 800+ (karahi & BBQ)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="results-heading" id="popular-spots">
+      <h2 id="results-heading">Multan food stalls & spots</h2>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="results-container" class="grid"></div>
+      <p class="note">Prices are approximate per person and can change. Check with the stall before you go.</p>
+    </section>
+
+    <article class="seo-summary">
+      <h2>Street food in Multan</h2>
+      <p>Multan is famous for sohan halwa, gol gappay, dahi bhalla, nihari and karahi. Featured spots include Baba Gol Gappay and Rana Dahi Bhala in Cantt, Hafiz Ka Sohan Halwa near Ghanta Ghar, Gulgasht Colony Food Points, Chowk Azam Nihari Point and Abdali Road Karahi Street.</p>
+    </article>
+  </main>
+
+  <footer><p>&copy; 2026 PK Foodies — Multan Street Food Directory.</p></footer>
 
   <script>
-      <script>
-    const foodSpots = [
-      {
-        name: "Baba Gol Gappay Multan",
-        category: "Chaat & Street Stall",
-        city: "Multan",
-        area: "Main Nusrat Road, Cantt",
-        dish: "Gol Gappay, Katori Chaat & Raj Kachori",
-        priceTier: "budget",
-        priceLabel: "Rs 150 - Rs 300",
-        theme: "theme-spice",
-        photo: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900"
-      }
-      // Yahan baqi spots bhi comma laga kar rakhein
+    "use strict";
+
+    /*
+      REAL PHOTOS (optional): add a file path or full https:// link for a dish.
+      Example:  "gol-gappay": "images/gol-gappay.jpg"
+      If empty or the file is missing, the drawn picture stays, so cards are never empty.
+    */
+    const PHOTO_URLS = {
+      "gol-gappay": "", "dahi-bhalla": "", "chaat": "", "halwa-puri": "", "samosa": "",
+      "sohan-halwa": "", "nihari": "", "lassi": "", "karahi": "", "bbq": "", "paratha-roll": ""
+    };
+
+    /* ---------- Drawn food pictures (no files needed) ---------- */
+    const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+    const PLATE = `<ellipse cx="160" cy="132" rx="125" ry="26" fill="#fff"/><ellipse cx="160" cy="128" rx="100" ry="18" fill="#f5f5f4"/>`;
+    const STEAM = `<g fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"><path d="M130 62q-10-12 0-24t0-20"/><path d="M160 62q-10-12 0-24t0-20"/><path d="M190 62q-10-12 0-24t0-20"/></g>`;
+    const bowl = (c, extra = "") =>
+      STEAM + `<path d="M55 90H265A105 62 0 0 1 55 90Z" fill="#fff"/><ellipse cx="160" cy="90" rx="105" ry="15" fill="${c}"/>` + extra;
+    const TOP = [[120,88],[150,92],[185,88],[210,92],[135,84],[172,85]]
+      .map(([x, y], i) => dot(x, y, 4, ["#dc2626", "#16a34a", "#fef3c7"][i % 3])).join("");
+    const glass = (c, top) =>
+      `<path d="M115 40h90l-12 112h-66z" fill="#fff" fill-opacity=".4" stroke="#fff" stroke-width="3"/>` +
+      `<path d="M121 ${top}h78l-8 ${147 - top}h-62z" fill="${c}"/>`;
+
+    const ART = {
+      "gol-gappay": () => PLATE + [[95,116],[135,104],[178,104],[222,116],[160,122]].map(([x, y]) => dot(x, y, 22, "#e9b872") + dot(x - 6, y - 7, 6, "#f6d9a5")).join(""),
+      "dahi-bhalla": () => bowl("#fff7e6", [[125,86],[160,90],[195,86]].map(([x, y]) => dot(x, y, 14, "#b9733a")).join("") + TOP),
+      "chaat": () => bowl("#e9b872", TOP + dot(150, 86, 6, "#fff7e6") + dot(190, 90, 6, "#fff7e6")),
+      "halwa-puri": () => PLATE + [[105,112],[160,100],[215,112]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="44" ry="28" fill="#e8a33d"/><ellipse cx="${x - 8}" cy="${y - 6}" rx="22" ry="10" fill="#f4c46b"/>`).join(""),
+      "samosa": () => PLATE + `<polygon points="90,134 145,60 200,134" fill="#d99a3e"/><polygon points="150,134 205,72 260,134" fill="#c98a30"/><polygon points="118,128 145,86 172,128" fill="#e8b25a"/>`,
+      "sohan-halwa": () => PLATE + [[105,112],[160,104],[215,112]].map(([x, y]) => `<rect x="${x - 34}" y="${y - 24}" width="68" height="46" rx="8" fill="#a0562a"/>` + dot(x - 14, y - 8, 4, "#fde68a") + dot(x + 8, y + 4, 4, "#86efac") + dot(x + 16, y - 10, 4, "#fde68a")).join(""),
+      "nihari": () => bowl("#a8501f", dot(130, 88, 5, "#fde68a") + dot(165, 92, 5, "#fde68a") + dot(195, 87, 5, "#86efac") + dot(148, 85, 6, "#7c2d12")),
+      "karahi": () => bowl("#c2410c", dot(125, 88, 6, "#16a34a") + dot(160, 92, 7, "#fde68a") + dot(195, 87, 6, "#16a34a") + dot(145, 84, 8, "#7c2d12")),
+      "lassi": () => glass("#fffbeb", 52) + dot(160, 48, 10, "#fde68a") + `<line x1="175" y1="18" x2="192" y2="56" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>`,
+      "bbq": () => [78, 108, 138].map((y) => `<line x1="40" y1="${y}" x2="285" y2="${y - 8}" stroke="#d6d3d1" stroke-width="4" stroke-linecap="round"/>` + [80,125,170,215].map((x, i) => `<rect x="${x}" y="${y - 18 - i * 2}" width="34" height="22" rx="8" fill="${i % 2 ? '#9a3412' : '#c2410c'}"/>`).join("")).join(""),
+      "paratha-roll": () => PLATE + `<rect x="85" y="86" width="150" height="48" rx="24" fill="#e8b25a" transform="rotate(-12 160 110)"/><ellipse cx="226" cy="98" rx="14" ry="22" fill="#9a3412" transform="rotate(-12 226 98)"/>` + dot(222, 92, 5, "#16a34a") + dot(228, 104, 4, "#fef3c7")
+    };
+
+    const THEME = {
+      "gol-gappay": "spice", "dahi-bhalla": "amber", "chaat": "spice", "halwa-puri": "gold",
+      "samosa": "gold", "sohan-halwa": "amber", "nihari": "grill", "lassi": "amber",
+      "karahi": "grill", "bbq": "grill", "paratha-roll": "spice"
+    };
+
+    // 12 Multan stalls: [name, type, area, famous for, price tier, price label, picture]
+    const RAW = [
+      ["Baba Gol Gappay", "Chaat & Street Stall", "Nusrat Road, Cantt", "Gol gappay, katori chaat & raj kachori", "budget", "Rs 150 – Rs 300", "gol-gappay"],
+      ["Rana Dahi Bhala & Fruit Chaat", "Chaat Corner", "Sadar Bazar Road, Cantt", "Dahi bhallay with methi chutney & fruit chaat", "budget", "Rs 150 – Rs 280", "dahi-bhalla"],
+      ["Bohar Gate Chaat Stalls", "Chaat Stalls", "Bohar Gate, Walled City", "Chana chaat, papri chaat & doodh soda", "budget", "Rs 100 – Rs 250", "chaat"],
+      ["Cantt Halwa Puri Point", "Nashta Point", "Cantt Bazaar", "Halwa puri, channay & lassi breakfast", "budget", "Rs 150 – Rs 300", "halwa-puri"],
+      ["Ghanta Ghar Lassi Point", "Lassi Corner", "Near Ghanta Ghar Chowk", "Thick Multani lassi & kulcha", "budget", "Rs 120 – Rs 250", "lassi"],
+      ["Gulgasht Colony Food Points", "Evening Food Strip", "Nawabpur Road, Gulgasht", "Kagzi samosa, desi platters & fast food", "mid", "Rs 350 – Rs 750", "samosa"],
+      ["Hafiz Ka Sohan Halwa", "Traditional Mithai", "Near Ghanta Ghar Chowk", "Traditional Multani sohan halwa", "mid", "Rs 400 – Rs 800", "sohan-halwa"],
+      ["Hussain Agahi Sohan Halwa Stalls", "Traditional Mithai", "Chowk Bazaar, Walled City", "Sohan halwa & street snacks", "mid", "Rs 400 – Rs 800", "sohan-halwa"],
+      ["Chowk Azam Nihari Point", "Heritage Desi", "Chowk Azam", "Nihari, siri paye & naan", "mid", "Rs 400 – Rs 800", "nihari"],
+      ["Cantt Paratha Roll Point", "Roll & Paratha", "Cantt Area", "Chicken paratha rolls & chai", "mid", "Rs 300 – Rs 600", "paratha-roll"],
+      ["Abdali Road Karahi Street", "Karahi Street", "Abdali Road", "Chicken karahi, mutton karahi & tikka", "premium", "Rs 800 – Rs 1,400", "karahi"],
+      ["Multan Cantt BBQ Corner", "BBQ Corner", "Cantt Area", "Seekh kabab, chicken tikka & BBQ platters", "premium", "Rs 800 – Rs 1,300", "bbq"]
     ];
 
-    const resultsContainer = document.getElementById("resultsContainer");
+    const foodSpots = RAW.map(([name, type, area, dish, tier, price, kind]) => ({
+      name, type, area, dish, tier, price, kind, theme: "theme-" + (THEME[kind] || "amber")
+    }));
+
+    const esc = (s) =>
+      String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const container = document.getElementById("results-container");
+    const countEl = document.getElementById("result-count");
+    const tierSelect = document.getElementById("price-range");
 
     function renderSpots(spots) {
-      if (!spots || spots.length === 0) {
-        resultsContainer.innerHTML = "<p>No food spots found. Try another filter.</p>";
+      container.textContent = "";
+      countEl.textContent = spots.length + (spots.length === 1 ? " stall found" : " stalls found") + " in Multan";
+
+      if (!spots.length) {
+        const p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = 'No stalls in this budget. Try "All budgets".';
+        container.appendChild(p);
         return;
       }
 
-      resultsContainer.innerHTML = spots.map((spot) => `
-        <div class="spot-card">
-          <div class="card-cover">
-            <img src="${spot.photo}" alt="${spot.name}" />
-          </div>
-          <p>${spot.category}</p>
-          <h3>${spot.name}</h3>
-          <p>${spot.city} — ${spot.priceLabel}</p>
-          <p>Location: ${spot.area}</p>
-          <p>Famous For: ${spot.dish}</p>
-        </div>
-      `).join("");
+      const frag = document.createDocumentFragment();
+      spots.forEach((spot) => {
+        const card = document.createElement("article");
+        card.className = "food-card";
+        card.innerHTML =
+          '<div class="card-cover ' + spot.theme + '">' +
+            '<svg class="cover-art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + esc(spot.dish) + '">' + ART[spot.kind]() + "</svg>" +
+            '<span class="cover-kicker">' + esc(spot.type) + "</span>" +
+            '<h3 class="cover-title">' + esc(spot.name) + "</h3>" +
+          "</div>" +
+          '<div class="food-body">' +
+            '<div class="meta-row"><span class="badge">Multan</span><span class="price-tag">' + esc(spot.price) + "</span></div>" +
+            "<p><strong>Location:</strong> " + esc(spot.area) + "</p>" +
+            "<p><strong>Famous for:</strong> " + esc(spot.dish) + "</p>" +
+          "</div>";
+
+        // Optional real photo: only shown if it loads
+        const url = PHOTO_URLS[spot.kind];
+        if (url) {
+          const cover = card.querySelector(".card-cover");
+          const img = new Image();
+          img.className = "cover-photo";
+          img.alt = spot.name + " — " + spot.dish;
+          img.addEventListener("load", () => { cover.insertBefore(img, cover.firstChild); cover.classList.add("has-photo"); }, { once: true });
+          img.addEventListener("error", () => console.warn("PK Foodies: photo not found -> " + url), { once: true });
+          img.src = url;
+        }
+        frag.appendChild(card);
+      });
+      container.appendChild(frag);
     }
 
-    renderSpots(foodSpots);
-  </script>
-</body>
-</html>
-
-    const foodSpots = [
-      // Yahan aapke baqi foodSpots objects rahenge
-    ];
-
-    const resultsContainer = document.getElementById("resultsContainer");
-
-    function renderSpots(spots) {
-      if (!spots || spots.length === 0) {
-        resultsContainer.innerHTML = "<p>No food spots found. Try another filter.</p>";
-        return;
-      }
-
-      resultsContainer.innerHTML = spots.map((spot) => `
-        <div class="spot-card">
-          <div class="card-cover">
-            <img src="${spot.photo}" alt="${spot.name}" />
-          </div>
-          <p>${spot.category}</p>
-          <h3>${spot.name}</h3>
-          <p>${spot.city} — ${spot.priceLabel}</p>
-          <p>Location: ${spot.area}</p>
-          <p>Famous For: ${spot.dish}</p>
-        </div>
-      `).join("");
+    function applyFilter() {
+      const tier = tierSelect.value;
+      renderSpots(foodSpots.filter((s) => tier === "all" || s.tier === tier));
     }
 
-    renderSpots(foodSpots);
+    tierSelect.addEventListener("change", applyFilter);
+    applyFilter();
   </script>
 </body>
 </html>
