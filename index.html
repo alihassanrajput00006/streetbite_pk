@@ -4,32 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO Meta Tags -->
   <title>PK Foodies | Find Famous Local Food Stalls by Price & City</title>
-  <meta name="description" content="PK Foodies helps you discover famous local street food stalls, chaat corners, and budget eateries in Multan, Lahore, Islamabad, and Karachi filtered by your price range." />
+  <meta name="description" content="PK Foodies helps you discover famous street food stalls, chaat corners and budget eateries in Multan, Lahore, Islamabad and Karachi, filtered by your price range." />
   <meta name="robots" content="index, follow" />
+  <!-- Replace YOUR-REPO-NAME with your real GitHub repository name -->
   <link rel="canonical" href="https://alihassanrajput00006.github.io/YOUR-REPO-NAME/" />
 
-  <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alihassanrajput00006.github.io/YOUR-REPO-NAME/" />
   <meta property="og:title" content="PK Foodies | Local Street Food & Stall Finder" />
-  <meta property="og:description" content="Filter famous Pakistani street food stalls and local spots by budget and city." />
+  <meta property="og:description" content="Filter famous Pakistani street food stalls by budget and city." />
 
-  <!-- Structured Data (JSON-LD) for 95+ SEO -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "PK Foodies Local Street Food Finder",
     "url": "https://alihassanrajput00006.github.io/YOUR-REPO-NAME/",
-    "description": "Find famous local food stalls and street eats across Pakistan by price range and location.",
+    "description": "Find famous local food stalls and street eats across Pakistan by price range and city.",
     "applicationCategory": "FoodAndDrinkApplication",
     "operatingSystem": "All",
-    "author": {
-      "@type": "Organization",
-      "name": "PK Foodies"
-    }
+    "author": { "@type": "Organization", "name": "PK Foodies" }
   }
   </script>
 
@@ -43,219 +38,92 @@
       --card: #ffffff;
       --border: #e7e5e4;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text);
-      background: var(--bg);
-      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      color: var(--text); background: var(--bg); margin: 0;
     }
-
-    header, main, footer {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-
+    header, main, footer { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
     nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: .75rem;
     }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    .nav-links a {
-      color: var(--text);
-      font-weight: 600;
-      text-decoration: none;
-      padding: 0.4rem 0;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    h1 {
-      font-size: 2rem;
-      line-height: 1.2;
-      margin: 0.25rem 0 0.75rem;
-      letter-spacing: -0.02em;
-    }
+    .brand { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; letter-spacing: -.02em; }
+    .nav-links { display: flex; gap: 1.25rem; }
+    .nav-links a { color: var(--text); font-weight: 600; text-decoration: none; padding: .4rem 0; }
+    .nav-links a:hover { color: var(--primary); }
+    a:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: .25rem 0 .75rem; letter-spacing: -.02em; }
 
     .filter-box {
-      background: var(--card);
-      padding: 1.5rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: grid;
-      gap: 1rem;
+      background: var(--card); padding: 1.5rem; border-radius: 12px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      display: grid; gap: 1rem;
     }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .actions { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
     @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+      .form-row, .actions { grid-template-columns: 1fr; }
+      h1 { font-size: 1.6rem; }
     }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      font-size: 0.95rem;
-    }
-
+    label { display: block; font-weight: 600; margin-bottom: .35rem; font-size: .95rem; }
     select, button {
-      width: 100%;
-      font-size: 1rem;
-      padding: 0.75rem;
-      min-height: 48px;
-      border-radius: 8px;
-      border: 1px solid #d6d3d1;
-      background: #ffffff;
+      width: 100%; font-size: 1rem; padding: .75rem; min-height: 48px;
+      border-radius: 8px; border: 1px solid #d6d3d1; background: #fff; font-family: inherit;
     }
+    button { background: var(--primary); color: #fff; font-weight: 700; border: none; cursor: pointer; }
+    button:hover { background: var(--primary-dark); }
+    button.secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    button.secondary:hover { background: #ffedd5; }
 
-    button {
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: var(--primary-dark);
-    }
-
+    .result-count { color: var(--muted); margin: .5rem 0 0; }
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem; margin-top: 1rem;
     }
-
     .food-card {
-      background: var(--card);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: var(--card); border-radius: 12px; border: 1px solid var(--border);
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
     }
 
-    /* Editorial Cover Banner (Upgrades automatically when real .jpg photos are added) */
+    /* Cover: gradient is the fallback, the real <img> sits on top of it */
     .card-cover {
-      position: relative;
-      height: 165px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #ffffff;
-      background-size: cover;
-      background-position: center;
+      position: relative; height: 180px; overflow: hidden; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.1rem 1.25rem; isolation: isolate;
     }
-
-    .theme-spice { background: linear-gradient(135deg, #7c2d12 0%, #c2410c 100%); }
-    .theme-amber { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
-    .theme-grill { background: linear-gradient(135deg, #1c1917 0%, #7f1d1d 100%); }
-    .theme-gold  { background: linear-gradient(135deg, #713f12 0%, #a16207 100%); }
-
-    .cover-kicker {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #fde68a;
+    .cover-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: -2;
     }
-
-    .cover-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin: 0;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    .card-cover::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(to top, rgba(28,25,23,.85), rgba(28,25,23,.15));
     }
+    .theme-spice { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+    .theme-amber { background: linear-gradient(135deg, #78350f, #b45309); }
+    .theme-grill { background: linear-gradient(135deg, #1c1917, #7f1d1d); }
+    .theme-gold  { background: linear-gradient(135deg, #713f12, #a16207); }
 
-    .food-body {
-      padding: 1.2rem 1.25rem 1.35rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .cover-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .06em; color: #fde68a; }
+    .cover-title { font-size: 1.2rem; font-weight: 800; line-height: 1.25; margin: 0; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
 
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #ffedd5;
-      color: #9a3412;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .price-tag {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .food-card p {
-      margin: 0.3rem 0;
-      font-size: 0.95rem;
-      color: #44403c;
-    }
-
-    .seo-summary {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    .food-body { padding: 1.1rem 1.25rem 1.3rem; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; flex-wrap: wrap; }
+    .badge { background: #ffedd5; color: #9a3412; font-size: .8rem; font-weight: 700; padding: .25rem .65rem; border-radius: 6px; }
+    .price-tag { font-size: .85rem; font-weight: 700; }
+    .food-card p { margin: .3rem 0; font-size: .95rem; color: #44403c; }
+    .empty { grid-column: 1 / -1; padding: 1rem; background: var(--card); border: 1px dashed var(--border); border-radius: 10px; }
+    .note { font-size: .85rem; color: var(--muted); }
+    .seo-summary { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; }
   </style>
 </head>
 <body>
   <header>
-    <nav aria-label="Primary Navigation">
+    <nav aria-label="Primary navigation">
       <a href="#finder" class="brand">PK Foodies</a>
       <div class="nav-links">
         <a href="#finder">Find Food Stalls</a>
@@ -263,28 +131,27 @@
       </div>
     </nav>
     <h1>Find Famous Local Food Stalls Near You</h1>
-    <p>Select your price range and city to discover iconic street food stalls, breakfast points, and local food streets curated by PK Foodies.</p>
+    <p>Select your price range and city to discover iconic street food stalls, breakfast points and local food streets curated by PK Foodies.</p>
   </header>
 
   <main id="finder">
     <section aria-labelledby="search-heading">
-      <h2 id="search-heading">Filter by Price Range & Location</h2>
+      <h2 id="search-heading">Filter by price range & location</h2>
       <form id="food-form" class="filter-box">
         <div class="form-row">
           <div>
-            <label for="price-range">Price Range (Per Person in PKR):</label>
+            <label for="price-range">Price range (per person, PKR)</label>
             <select id="price-range" name="price-range">
-              <option value="all">All Budgets (Rs 100 – Rs 1,500+)</option>
-              <option value="budget">Under Rs 300 (Street Stalls & Chaat)</option>
-              <option value="mid">Rs 300 – Rs 800 (Casual & Desi Meals)</option>
-              <option value="premium">Rs 800+ (Full Karahi & Food Streets)</option>
+              <option value="all">All budgets (Rs 100 – Rs 1,500+)</option>
+              <option value="budget">Under Rs 300 (street stalls & chaat)</option>
+              <option value="mid">Rs 300 – Rs 800 (casual & desi meals)</option>
+              <option value="premium">Rs 800+ (full karahi & food streets)</option>
             </select>
           </div>
-
           <div>
-            <label for="location">Your City / Area:</label>
+            <label for="location">City</label>
             <select id="location" name="location">
-              <option value="All">All Cities</option>
+              <option value="All">All cities</option>
               <option value="Multan">Multan</option>
               <option value="Lahore">Lahore</option>
               <option value="Islamabad">Islamabad</option>
@@ -292,20 +159,23 @@
             </select>
           </div>
         </div>
-
-        <button type="submit">Show Famous Local Stalls</button>
+        <div class="actions">
+          <button type="submit">Show famous local stalls</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
       </form>
     </section>
 
     <section aria-labelledby="results-heading" id="popular-spots">
-      <h2 id="results-heading">Famous Local Food Stalls & Spots</h2>
-      <div id="results-container" class="grid" aria-live="polite"></div>
+      <h2 id="results-heading">Famous local food stalls & spots</h2>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="results-container" class="grid"></div>
+      <p class="note">Prices are approximate per person and can change. Check with the stall before you go.</p>
     </section>
 
-    <!-- Static SEO text block for search crawlers -->
     <article class="seo-summary">
-      <h2>Popular Street Food Destinations in Pakistan</h2>
-      <p>Featured local spots on PK Foodies include Baba Gol Gappay and Rana Dahi Bhala in Multan Cantt, Gulgasht Colony Food Points, Phajja Siri Paye and Gawalmandi Food Street in Lahore, Burns Road and Boat Basin in Karachi, and Melody Food Street in Islamabad.</p>
+      <h2>Popular street food destinations in Pakistan</h2>
+      <p>Featured spots on PK Foodies include Baba Gol Gappay and Rana Dahi Bhala in Multan Cantt, Hafiz Ka Sohan Halwa near Ghanta Ghar, Riaz Halwa Puri and Phajja Siri Paye in Lahore, Gawalmandi and Fort Road Food Street, Melody Food Street and Saidpur Village in Islamabad, and Burns Road and Boat Basin in Karachi.</p>
     </article>
   </main>
 
@@ -314,176 +184,155 @@
   </footer>
 
   <script>
-    const foodSpots = [
-      {
-        name: "Baba Gol Gappay Multan",
-        category: "Chaat & Street Stall",
-        city: "Multan",
-        area: "Main Nusrat Road, Cantt",
-        dish: "Gol Gappay, Katori Chaat & Raj Kachori",
-        priceTier: "budget",
-        priceLabel: "Rs 150 – Rs 300",
-        theme: "theme-spice",
-        photo: "images/gol-gappay.jpg"
-      },
-      {
-        name: "Rana Dahi Bhala & Fruit Chaat",
-        category: "Chaat Corner",
-        city: "Multan",
-        area: "Sadar Bazar Road, Cantt",
-        dish: "Dahi Bhallay with Methi Chutney & Fruit Chaat",
-        priceTier: "budget",
-        priceLabel: "Rs 150 – Rs 280",
-        theme: "theme-amber",
-        photo: "images/dahi-bhalla.jpg"
-      },
-      {
-        name: "Gulgasht Colony Food Points",
-        category: "Evening Food Strip",
-        city: "Multan",
-        area: "Nawabpur Road, Gulgasht",
-        dish: "Kagzi Samosa, Desi Platters & Fast Food",
-        priceTier: "mid",
-        priceLabel: "Rs 350 – Rs 750",
-        theme: "theme-gold",
-        photo: "images/samosa.jpg"
-      },
-      {
-        name: "Hussain Agahi Sohan Halwa Stalls",
-        category: "Traditional Mithai",
-        city: "Multan",
-        area: "Old Walled City / Chowk Bazaar",
-        dish: "Traditional Multani Sohan Halwa & Street Snacks",
-        priceTier: "mid",
-        priceLabel: "Rs 400 – Rs 800",
-        theme: "theme-amber",
-        photo: "images/halwa.jpg"
-      },
-      {
-        name: "Riaz Halwa Puri Stall",
-        category: "Nashta Point",
-        city: "Lahore",
-        area: "Old Anarkali Bazaar",
-        dish: "Crispy Halwa Puri & Channay Breakfast",
-        priceTier: "budget",
-        priceLabel: "Rs 200 – Rs 300",
-        theme: "theme-gold",
-        photo: "images/halwa-puri.jpg"
-      },
-      {
-        name: "Phajja Siri Paye",
-        category: "Heritage Desi",
-        city: "Lahore",
-        area: "Taxali Gate, Walled City",
-        dish: "Traditional Siri Paye & Naan",
-        priceTier: "mid",
-        priceLabel: "Rs 400 – Rs 800",
-        theme: "theme-grill",
-        photo: "images/karahi.jpg"
-      },
-      {
-        name: "Gawalmandi Food Street",
-        category: "Iconic Food Street",
-        city: "Lahore",
-        area: "Gawalmandi",
-        dish: "Nihari, Tawa Chicken & Peda Lassi",
-        priceTier: "premium",
-        priceLabel: "Rs 800 – Rs 1,500",
-        theme: "theme-spice",
-        photo: "images/karahi.jpg"
-      },
-      {
-        name: "Melody / Aabpara Food Street",
-        category: "Night Food Market",
-        city: "Islamabad",
-        area: "Sector G-6",
-        dish: "Desi Street Eats, Roll Parathas & Chai",
-        priceTier: "mid",
-        priceLabel: "Rs 300 – Rs 800",
-        theme: "theme-spice",
-        photo: "images/paratha-roll.jpg"
-      },
-      {
-        name: "Punjab Samosa & Breakfast Point",
-        category: "Snack & Nashta",
-        city: "Islamabad",
-        area: "F-10 Markaz",
-        dish: "Samosa Chaat, Suji Halwa & Aloo Bhujia",
-        priceTier: "budget",
-        priceLabel: "Rs 150 – Rs 300",
-        theme: "theme-amber",
-        photo: "images/samosa.jpg"
-      },
-      {
-        name: "Burns Road Food Street Stalls",
-        category: "Historic Food Street",
-        city: "Karachi",
-        area: "Saddar / Pakistan Chowk",
-        dish: "Bun Kebab, Nihari, Haleem & Delhi Rabri",
-        priceTier: "mid",
-        priceLabel: "Rs 300 – Rs 800",
-        theme: "theme-grill",
-        photo: "images/paratha-roll.jpg"
-      },
-      {
-        name: "Boat Basin Food Strip",
-        category: "BBQ & Late-Night",
-        city: "Karachi",
-        area: "Clifton",
-        dish: "BBQ Platters, Paratha Rolls & Late-Night Chai",
-        priceTier: "premium",
-        priceLabel: "Rs 800 – Rs 1,200",
-        theme: "theme-grill",
-        photo: "images/bbq.jpg"
-      }
+    "use strict";
+
+    /*
+      PHOTOS: create a folder named  images  next to index.html and add these
+      19 files (all lowercase, all .jpg). Every stall uses one of them:
+
+      gol-gappay, dahi-bhalla, chaat, halwa-puri, samosa, sohan-halwa, nihari,
+      karahi, bbq, lassi, siri-paye, bun-kebab, chai, paratha-roll, chapli-kabab,
+      gola-ganda, haleem, falooda, seafood
+
+      Example: images/gol-gappay.jpg
+      Open the site, press F12 -> Console to see which files are missing.
+    */
+    const PHOTO_DIR = "images/";
+    const PHOTO_EXT = ".jpg";
+
+    const THEME = {
+      "gol-gappay": "spice", "dahi-bhalla": "amber", "chaat": "spice", "halwa-puri": "gold",
+      "samosa": "gold", "sohan-halwa": "amber", "nihari": "grill", "karahi": "grill",
+      "bbq": "grill", "lassi": "amber", "siri-paye": "grill", "bun-kebab": "spice",
+      "chai": "amber", "paratha-roll": "spice", "chapli-kabab": "grill", "gola-ganda": "spice",
+      "haleem": "grill", "falooda": "gold", "seafood": "grill"
+    };
+
+    // [name, type, city, area, famous for, tier, price, photo]
+    const RAW = [
+      // MULTAN
+      ["Baba Gol Gappay", "Chaat & Street Stall", "Multan", "Nusrat Road, Cantt", "Gol gappay, katori chaat & raj kachori", "budget", "Rs 150 – Rs 300", "gol-gappay"],
+      ["Rana Dahi Bhala & Fruit Chaat", "Chaat Corner", "Multan", "Sadar Bazar Road, Cantt", "Dahi bhallay with methi chutney & fruit chaat", "budget", "Rs 150 – Rs 280", "dahi-bhalla"],
+      ["Bohar Gate Chaat Stalls", "Chaat Stalls", "Multan", "Bohar Gate, Walled City", "Chana chaat, papri chaat & doodh soda", "budget", "Rs 100 – Rs 250", "chaat"],
+      ["Cantt Halwa Puri Point", "Nashta Point", "Multan", "Cantt Bazaar", "Halwa puri, channay & lassi breakfast", "budget", "Rs 150 – Rs 300", "halwa-puri"],
+      ["Gulgasht Colony Food Points", "Evening Food Strip", "Multan", "Nawabpur Road, Gulgasht", "Kagzi samosa, desi platters & fast food", "mid", "Rs 350 – Rs 750", "samosa"],
+      ["Hafiz Ka Sohan Halwa", "Traditional Mithai", "Multan", "Near Ghanta Ghar Chowk", "Traditional Multani sohan halwa", "mid", "Rs 400 – Rs 800", "sohan-halwa"],
+      ["Hussain Agahi Sohan Halwa Stalls", "Traditional Mithai", "Multan", "Chowk Bazaar, Walled City", "Sohan halwa & street snacks", "mid", "Rs 400 – Rs 800", "sohan-halwa"],
+      ["Chowk Azam Nihari Point", "Heritage Desi", "Multan", "Chowk Azam", "Nihari, siri paye & naan", "mid", "Rs 400 – Rs 800", "nihari"],
+      ["Abdali Road Karahi Street", "Karahi Street", "Multan", "Abdali Road", "Chicken karahi, mutton karahi & tikka", "premium", "Rs 800 – Rs 1,400", "karahi"],
+      ["Multan Cantt BBQ Corner", "BBQ Corner", "Multan", "Cantt Area", "Seekh kabab, chicken tikka & paratha rolls", "premium", "Rs 800 – Rs 1,300", "bbq"],
+
+      // LAHORE
+      ["Riaz Halwa Puri", "Nashta Point", "Lahore", "Old Anarkali Bazaar", "Crispy halwa puri & channay breakfast", "budget", "Rs 200 – Rs 300", "halwa-puri"],
+      ["Anarkali Dahi Bhalla Stalls", "Chaat Corner", "Lahore", "Anarkali Bazaar", "Dahi bhallay & papri chaat", "budget", "Rs 150 – Rs 280", "dahi-bhalla"],
+      ["Mochi Gate Fruit Chaat", "Chaat Stalls", "Lahore", "Mochi Gate, Walled City", "Fruit chaat & gol gappay", "budget", "Rs 120 – Rs 250", "chaat"],
+      ["Gawalmandi Peda Lassi Point", "Lassi & Snacks", "Lahore", "Gawalmandi", "Peda lassi, kulcha & channay", "budget", "Rs 150 – Rs 300", "lassi"],
+      ["Phajja Siri Paye", "Heritage Desi", "Lahore", "Taxali Gate, Walled City", "Traditional siri paye & naan", "mid", "Rs 400 – Rs 800", "siri-paye"],
+      ["Waris Nihari", "Heritage Desi", "Lahore", "Lakshmi Chowk", "Beef nihari with kulcha", "mid", "Rs 400 – Rs 800", "nihari"],
+      ["Bhatti Gate Charsi Tikka", "BBQ Point", "Lahore", "Bhatti Gate", "Charsi tikka & tawa chicken", "mid", "Rs 500 – Rs 800", "bbq"],
+      ["Lakshmi Chowk Food Street", "Iconic Food Street", "Lahore", "Lakshmi Chowk", "Butter chicken, tawa fish & karahi", "premium", "Rs 800 – Rs 1,500", "karahi"],
+      ["Gawalmandi Food Street", "Iconic Food Street", "Lahore", "Gawalmandi", "Nihari, tawa chicken & desi dishes", "premium", "Rs 800 – Rs 1,500", "nihari"],
+      ["Fort Road Food Street", "Iconic Food Street", "Lahore", "Fort Road, near Badshahi Mosque", "Lahori chargha, tikka & karahi", "premium", "Rs 1,000 – Rs 1,800", "bbq"],
+
+      // ISLAMABAD
+      ["Punjab Samosa & Breakfast Point", "Snack & Nashta", "Islamabad", "F-10 Markaz", "Samosa chaat, suji halwa & aloo bhujia", "budget", "Rs 150 – Rs 300", "samosa"],
+      ["Super Market Bun Kebab", "Street Stall", "Islamabad", "F-6 Super Market", "Bun kebab & anda shami", "budget", "Rs 150 – Rs 300", "bun-kebab"],
+      ["Jinnah Super Chaat Corner", "Chaat Corner", "Islamabad", "F-7 Jinnah Super", "Gol gappay, dahi bhalla & chaat", "budget", "Rs 150 – Rs 300", "chaat"],
+      ["Aabpara Chai & Paratha Point", "Chai Point", "Islamabad", "Aabpara Market", "Chai, paratha & omelette", "budget", "Rs 150 – Rs 280", "chai"],
+      ["Melody Food Street", "Night Food Market", "Islamabad", "Aabpara / G-6", "Desi street eats, paratha rolls & chai", "mid", "Rs 300 – Rs 800", "paratha-roll"],
+      ["Saidpur Village Food Stalls", "Heritage Village", "Islamabad", "Saidpur Village", "Desi snacks, chapli kabab & chai", "mid", "Rs 400 – Rs 800", "chapli-kabab"],
+      ["G-9 Markaz Chapli Kabab", "Kabab Point", "Islamabad", "G-9 Markaz", "Peshawari chapli kabab & naan", "mid", "Rs 350 – Rs 700", "chapli-kabab"],
+      ["I-8 Markaz Food Street", "Food Street", "Islamabad", "I-8 Markaz", "Rolls, burgers & BBQ", "mid", "Rs 400 – Rs 800", "paratha-roll"],
+      ["F-10 Karahi & BBQ Point", "Karahi & BBQ", "Islamabad", "F-10 Markaz", "Chicken karahi, tikka & malai boti", "premium", "Rs 800 – Rs 1,500", "karahi"],
+      ["Kohsar Market BBQ Stalls", "BBQ Stalls", "Islamabad", "F-6 Kohsar Market", "BBQ platters & grilled kababs", "premium", "Rs 900 – Rs 1,600", "bbq"],
+
+      // KARACHI
+      ["Bahadurabad Chaat Stalls", "Chaat Stalls", "Karachi", "Bahadurabad", "Dahi bhalla, papri chaat & gol gappay", "budget", "Rs 120 – Rs 280", "chaat"],
+      ["Sea View Gola Ganda", "Seaside Snacks", "Karachi", "Clifton Sea View", "Gola ganda, corn & chana chaat", "budget", "Rs 100 – Rs 250", "gola-ganda"],
+      ["Dhoraji Bun Kebab Stalls", "Street Stall", "Karachi", "Dhoraji Colony", "Bun kebab & anda burger", "budget", "Rs 120 – Rs 280", "bun-kebab"],
+      ["Tariq Road Dahi Bhalla", "Chaat Corner", "Karachi", "Tariq Road", "Dahi bhalla, samosa & lassi", "budget", "Rs 150 – Rs 300", "dahi-bhalla"],
+      ["Burns Road Food Street", "Historic Food Street", "Karachi", "Saddar / Pakistan Chowk", "Bun kebab, nihari, haleem & rabri", "mid", "Rs 300 – Rs 800", "nihari"],
+      ["Gulshan Bihari Kabab Point", "Kabab Point", "Karachi", "Gulshan-e-Iqbal", "Bihari kabab, paratha roll & chai", "mid", "Rs 350 – Rs 750", "bbq"],
+      ["Nazimabad Haleem Stalls", "Heritage Desi", "Karachi", "Nazimabad", "Karachi haleem & naan", "mid", "Rs 300 – Rs 700", "haleem"],
+      ["Empress Market Falooda Stalls", "Desserts", "Karachi", "Saddar", "Falooda, rabri & kulfi", "mid", "Rs 300 – Rs 600", "falooda"],
+      ["Boat Basin Food Strip", "BBQ & Late-Night", "Karachi", "Clifton", "BBQ platters, paratha rolls & late-night chai", "premium", "Rs 800 – Rs 1,200", "bbq"],
+      ["Do Darya BBQ Strip", "Seaside Dining", "Karachi", "Defence Phase 8", "Seafood grill, BBQ & karahi by the sea", "premium", "Rs 1,000 – Rs 1,800", "seafood"]
     ];
 
-    const resultsContainer = document.getElementById("results-container");
+    const foodSpots = RAW.map(([name, type, city, area, dish, tier, price, photo]) => ({
+      name, type, city, area, dish, tier, price, photo,
+      theme: "theme-" + (THEME[photo] || "amber"),
+      src: PHOTO_DIR + photo + PHOTO_EXT
+    }));
+
+    const esc = (s) =>
+      String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const container = document.getElementById("results-container");
+    const countEl = document.getElementById("result-count");
     const form = document.getElementById("food-form");
+    const tierSelect = document.getElementById("price-range");
+    const citySelect = document.getElementById("location");
+    const missing = new Set();
 
     function renderSpots(spots) {
-      if (spots.length === 0) {
-        resultsContainer.innerHTML = `<p>No stalls matched that exact combination. Try selecting "All Budgets" or another city.</p>`;
+      container.textContent = "";
+      countEl.textContent = spots.length + (spots.length === 1 ? " spot found" : " spots found");
+
+      if (!spots.length) {
+        const p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = 'No stalls matched that combination. Try "All budgets" or another city.';
+        container.appendChild(p);
         return;
       }
 
-      resultsContainer.innerHTML = spots
-        .map(
-          (spot) => `
-          <article class="food-card">
-            <div class="card-cover ${spot.theme}" style="background-image: linear-gradient(to top, rgba(28, 25, 23, 0.85), rgba(28, 25, 23, 0.25)), url('${spot.photo}');">
-              <span class="cover-kicker">${spot.category}</span>
-              <h3 class="cover-title">${spot.name}</h3>
-            </div>
-            <div class="food-body">
-              <div class="meta-row">
-                <span class="badge">${spot.city}</span>
-                <span class="price-tag">${spot.priceLabel}</span>
-              </div>
-              <p><strong>Location:</strong> ${spot.area}</p>
-              <p><strong>Famous For:</strong> ${spot.dish}</p>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+      const frag = document.createDocumentFragment();
+      spots.forEach((spot, i) => {
+        const card = document.createElement("article");
+        card.className = "food-card";
+        card.innerHTML =
+          '<div class="card-cover ' + spot.theme + '">' +
+            '<img class="cover-img" width="640" height="360" decoding="async" alt="' + esc(spot.name + " — " + spot.dish) + '">' +
+            '<span class="cover-kicker">' + esc(spot.type) + "</span>" +
+            '<h3 class="cover-title">' + esc(spot.name) + "</h3>" +
+          "</div>" +
+          '<div class="food-body">' +
+            '<div class="meta-row"><span class="badge">' + esc(spot.city) + '</span><span class="price-tag">' + esc(spot.price) + "</span></div>" +
+            "<p><strong>Location:</strong> " + esc(spot.area) + "</p>" +
+            "<p><strong>Famous for:</strong> " + esc(spot.dish) + "</p>" +
+          "</div>";
+
+        const img = card.querySelector(".cover-img");
+        img.loading = i < 4 ? "eager" : "lazy";
+        // If the photo file is missing, remove the broken <img>; the colour banner stays
+        img.addEventListener("error", () => {
+          if (!missing.has(spot.src)) {
+            missing.add(spot.src);
+            console.warn("PK Foodies: photo not found -> " + spot.src);
+          }
+          img.remove();
+        }, { once: true });
+        img.src = spot.src;
+        frag.appendChild(card);
+      });
+      container.appendChild(frag);
     }
 
-    renderSpots(foodSpots);
+    function applyFilters() {
+      const tier = tierSelect.value;
+      const city = citySelect.value;
+      renderSpots(foodSpots.filter((s) =>
+        (tier === "all" || s.tier === tier) && (city === "All" || s.city === city)
+      ));
+    }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const selectedTier = document.getElementById("price-range").value;
-      const selectedCity = document.getElementById("location").value;
+    form.addEventListener("submit", (e) => { e.preventDefault(); applyFilters(); });
+    tierSelect.addEventListener("change", applyFilters);
+    citySelect.addEventListener("change", applyFilters);
+    form.addEventListener("reset", () => setTimeout(applyFilters, 0));
 
-      const filtered = foodSpots.filter((spot) => {
-        const matchesTier = selectedTier === "all" || spot.priceTier === selectedTier;
-        const matchesCity = selectedCity === "All" || spot.city === selectedCity;
-        return matchesTier && matchesCity;
-      });
-
-      renderSpots(filtered);
-    });
+    applyFilters();
   </script>
 </body>
 </html>
